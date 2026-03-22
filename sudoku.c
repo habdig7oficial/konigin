@@ -23,7 +23,7 @@ void print_arr(int len, int *arr){
 
 
 bool is_valid(int len, int matrix[len][len], int target){
-    if(target > len)
+    if(target >= len)
         return false;
     printf("Length: %d %d", len, target);
     int *row = (int *) &matrix[target];
@@ -61,7 +61,7 @@ void sudoku(int len, int matrix[len][len], int step_x, int step_y){
                     printf("This row will be changed -- Is Valid(%d): %d\n", row[j], validity);
                     if(validity){
                         sudoku(len, matrix, step_x, ++j);
-                        sudoku(len, matrix, ++i, step_y);
+                        sudoku(len, matrix, ++i, 0);
                     }
                     else {
                         printf("\nIllegal move trying next\n");
@@ -71,7 +71,7 @@ void sudoku(int len, int matrix[len][len], int step_x, int step_y){
                 }
             
                 if(!validity){
-                    printf("\nAll moves exausted %d\n", matrix[i][j]);
+                    printf("\nAll moves exausted %d\n", row[j]);
                     row[j] = save_state;
                     print_matrix(len, matrix);
                     return;
@@ -84,7 +84,7 @@ void sudoku(int len, int matrix[len][len], int step_x, int step_y){
             else {
                 printf("\nThis position can not be changed; skipping\n");
                 sudoku(len, matrix, step_x, ++j);
-                sudoku(len, matrix, ++i, step_y);
+                sudoku(len, matrix, ++i, 0);
                 break;
             }
                 
