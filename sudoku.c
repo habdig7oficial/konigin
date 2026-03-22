@@ -33,7 +33,7 @@ bool is_valid(int len, int matrix[len][len], int target){
 
         for(int j = 0; j < len; j++){
             printf("[(x: %d, y: %d) - (x: %d, y: %d)]  \n", search_x, search_y, row[j], matrix[j][target]);
-            if((row[j] == search_x && i != j && row[j] != 0) || (matrix[j][target] == search_y && i != j && row[j] != 0))
+            if((row[j] == search_x && i != j && row[j] != 0) || (matrix[j][target] == search_y && i != j && matrix[j][target] != 0))
                 return false;
         }
     }
