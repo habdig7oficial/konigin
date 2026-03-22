@@ -83,6 +83,8 @@ void sudoku(int len, int matrix[len][len], int step_x, int step_y){
             }
             else {
                 printf("\nThis position can not be changed; skipping\n");
+                sudoku(len, matrix, step_x, ++j);
+                sudoku(len, matrix, ++i, step_y);
                 break;
             }
                 
