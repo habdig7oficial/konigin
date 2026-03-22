@@ -31,11 +31,11 @@ bool is_valid(int len, int matrix[len][len], int target){
         int search_x = row[i];
         int search_y = matrix[i][target];
 
-        printf("(x: %d, y: %d)\n", search_x, search_y);
-
-        for(int j = 0; j < len; j++)
+        for(int j = 0; j < len; j++){
+            printf("[(x: %d, y: %d) - (x: %d, y: %d)]  \n", search_x, search_y, row[j], matrix[j][target]);
             if((row[j] == search_x && i != j && row[j] != 0) || (matrix[j][target] == search_y && i != j && row[j] != 0))
                 return false;
+        }
     }
 
     return true;
@@ -61,8 +61,11 @@ void sudoku(int len, int matrix[len][len], int step_x, int step_y){
                     printf("This row will be changed -- Is Valid(%d): %d\n", row[j], validity);
                     if(validity){
                         sudoku(len, matrix, step_x, ++j);
-                        if(is_valid(len, matrix, j))
-                            sudoku(len, matrix, ++i, 0);
+                        if(!(validity = is_valid(len, matrix, j)));
+                            row[j] = save_state;
+                        sudoku(len, matrix, ++i, 0);
+                        if(!(validity = is_valid(len, matrix, j)));
+                            row[j] = save_state;
                     }
                     else {
                         printf("\nIllegal move trying next\n");
@@ -108,5 +111,6 @@ int main(){
     printf("\n----------------------------------------------\nFinal answer: \n");
     print_matrix(len, matrix);
 
+    printf("aa");
     return 0;
 }
